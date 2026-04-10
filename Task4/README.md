@@ -1,5 +1,6 @@
 # Task4
-### Поднять пустой minikube
+
+## Поднять пустой minikube
 
 ```bash
 minikube start
@@ -17,42 +18,55 @@ chmod +x Task4/*.sh
 ```
 
 После первого скрипта появятся контексты:
-- `minikube-viewer`
-- `minikube-platform`
-- `minikube-security`
+- `minikube-manager` — менеджер (группа `propdev-managers`)
+- `minikube-developer` — разработчик (группа `propdev-developers`)
+- `minikube-infosec` — специалист по ИБ (группа `propdev-infosec`)
 
 ## Проверка прав
 
-### viewer
+### manager (менеджер — только просмотр)
 
 ```bash
-kubectl --context minikube-viewer auth can-i list pods -n propdevelopment
-kubectl --context minikube-viewer auth can-i get secrets -n propdevelopment
+kubectl --context minikube-manager auth can-i list pods -n propdevelopment
+# yes
+
+kubectl --context minikube-manager auth can-i create deployments -n propdevelopment
+# no
+
+kubectl --context minikube-manager auth can-i get secrets -n propdevelopment
+# no
 ```
 
-первое должно быть: `yes`, потом `no`
-
-### platform
+### developer (разработчик — управление ресурсами, без секретов)
 
 ```bash
-kubectl --context minikube-platform auth can-i create deployments -n propdevelopment
-kubectl --context minikube-platform auth can-i get secrets -n propdevelopment
+kubectl --context minikube-developer auth can-i create deployments -n propdevelopment
+# yes
+
+kubectl --context minikube-developer auth can-i delete pods -n propdevelopment
+# yes
+
+kubectl --context minikube-developer auth can-i get secrets -n propdevelopment
+# no
 ```
 
-первое должно быть: `yes`, потом `no`
-
-### security
+### infosec (специалист по ИБ — просмотр + секреты)
 
 ```bash
-kubectl --context minikube-security auth can-i get secrets -n propdevelopment
+kubectl --context minikube-infosec auth can-i list pods -n propdevelopment
+# yes
+
+kubectl --context minikube-infosec auth can-i get secrets -n propdevelopment
+# yes
+
+kubectl --context minikube-infosec auth can-i create deployments -n propdevelopment
+# no
 ```
 
-первое должно быть: `yes`
-
-## роли и биндинги
+## Роли и биндинги
 
 ```bash
 kubectl get ns propdevelopment
-kubectl get clusterrole propdev-viewer propdev-platform propdev-secret-reader
+kubectl get clusterrole propdev-viewer propdev-operator propdev-secret-reader
 kubectl get rolebinding -n propdevelopment
 ```

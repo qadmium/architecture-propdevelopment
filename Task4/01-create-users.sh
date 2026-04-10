@@ -36,8 +36,8 @@ mkuser(){
   kubectl config set-context "minikube-$user" --cluster=minikube --user="$user" >/dev/null
 }
 
-mkuser viewer propdev-viewers
-mkuser platform propdev-platform
-mkuser security propdev-security
+mkuser manager propdev-managers
+mkuser developer propdev-developers
+mkuser infosec propdev-infosec
 
-echo "ok: contexts -> minikube-viewer, minikube-platform, minikube-security"
+echo "ok: contexts -> minikube-manager, minikube-developer, minikube-infosec"

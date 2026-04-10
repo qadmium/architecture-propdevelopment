@@ -1,11 +1,11 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: propdev-viewers
+  name: propdev-managers-view
   namespace: propdevelopment
 subjects:
   - kind: Group
-    name: propdev-viewers
+    name: propdev-managers
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
@@ -15,41 +15,41 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: propdev-platform
+  name: propdev-developers-operate
   namespace: propdevelopment
 subjects:
   - kind: Group
-    name: propdev-platform
+    name: propdev-developers
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
-  name: propdev-platform
+  name: propdev-operator
   apiGroup: rbac.authorization.k8s.io
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: propdev-security-secrets
+  name: propdev-infosec-view
   namespace: propdevelopment
 subjects:
   - kind: Group
-    name: propdev-security
+    name: propdev-infosec
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: propdev-viewer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: propdev-infosec-secrets
+  namespace: propdevelopment
+subjects:
+  - kind: Group
+    name: propdev-infosec
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   name: propdev-secret-reader
-  apiGroup: rbac.authorization.k8s.io
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: propdev-security-view
-  namespace: propdevelopment
-subjects:
-  - kind: Group
-    name: propdev-security
-    apiGroup: rbac.authorization.k8s.io
-roleRef:
-  kind: ClusterRole
-  name: propdev-viewer
   apiGroup: rbac.authorization.k8s.io
