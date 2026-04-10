@@ -1,0 +1,174 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-end-app
+  namespace: propdevelopment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front-end-app
+  template:
+    metadata:
+      labels:
+        app: front-end-app
+        role: front-end
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-end-app
+  namespace: propdevelopment
+spec:
+  selector:
+    app: front-end-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back-end-api-app
+  namespace: propdevelopment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: back-end-api-app
+  template:
+    metadata:
+      labels:
+        app: back-end-api-app
+        role: back-end-api
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: back-end-api-app
+  namespace: propdevelopment
+spec:
+  selector:
+    app: back-end-api-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-front-end-app
+  namespace: propdevelopment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-front-end-app
+  template:
+    metadata:
+      labels:
+        app: admin-front-end-app
+        role: admin-front-end
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-front-end-app
+  namespace: propdevelopment
+spec:
+  selector:
+    app: admin-front-end-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-back-end-api-app
+  namespace: propdevelopment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-back-end-api-app
+  template:
+    metadata:
+      labels:
+        app: admin-back-end-api-app
+        role: admin-back-end-api
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-back-end-api-app
+  namespace: propdevelopment
+spec:
+  selector:
+    app: admin-back-end-api-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isolated-app
+  namespace: propdevelopment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: isolated-app
+  template:
+    metadata:
+      labels:
+        app: isolated-app
+        role: isolated
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: isolated-app
+  namespace: propdevelopment
+spec:
+  selector:
+    app: isolated-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
